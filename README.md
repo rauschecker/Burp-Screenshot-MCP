@@ -1,6 +1,8 @@
 # Burp Screenshot MCP
 
-A Burp Suite extension that renders HTTP proxy history items as PNG images through a local MCP server.
+A Burp Suite extension that renders HTTP proxy history items as PNG images through a local MCP server. The following screenshot shows an example:
+
+![Screenshot output of the Burp Screenshot MCP](screenshot-example.png "Screenshot output of the Burp Screenshot MCP")
 
 Licensed under the [MIT License](LICENSE).
 
@@ -83,6 +85,3 @@ BurpMCP-Ultra's `proxy_history`. `history_id` and `view` are required.
   is not automatic; unspecified values remain visible.
 
 Messages must be UTF-8 text without binary control characters and must not use a non-identity `Content-Encoding`. Text metadata reports the dimensions, visible line ranges, omitted content, and match counts.
-
-## Example screenshot
-![Screenshot output of the Burp Screenshot MCP](screenshot-example.png "Screenshot output of the Burp Screenshot MCP")
