@@ -1,0 +1,24 @@
+# Gradle and compiled output
+.gradle/
+build/
+bin/
+out/
+*.class
+
+# Local IDE settings
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Local environment and generated screenshots
+.env
+.env.*
+!.env.example
+burp-screenshot-*.png
+
+# Operating system files
+.DS_Store
+Thumbs.db

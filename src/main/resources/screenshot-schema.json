@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["history_id", "view"],
+  "properties": {
+    "history_id": {"type": "integer", "minimum": 0, "maximum": 2147483647, "description": "BurpMCP-Ultra proxy_history index (Burp HTTP history ID)."},
+    "view": {"type": "string", "enum": ["request", "response", "both"]},
+    "output_mode": {"type": "string", "enum": ["inline", "file"], "default": "inline", "description": "inline returns an MCP image; file saves a PNG in the folder configured in Burp and returns its absolute path as JSON text, without base64."},
+    "font_size": {"type": "integer", "minimum": 10, "maximum": 28, "description": "Message font size. Defaults to the Screenshot MCP tab setting, initially Burp's editor font size."},
+    "theme": {"type": "string", "enum": ["auto", "light", "dark"], "description": "Screenshot theme. Defaults to the Screenshot MCP tab setting; auto follows Burp."},
+    "request_viewport": {"$ref": "#/$defs/viewport"},
+    "response_viewport": {"$ref": "#/$defs/viewport"},
+    "highlights": {
+      "type": "array", "maxItems": 32, "items": {
+        "type": "object", "additionalProperties": false, "required": ["text", "color"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "side": {"type": "string", "enum": ["request", "response", "both"], "default": "both"},
+          "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+          "border_width": {"type": "number", "minimum": 0.5, "maximum": 6, "description": "Highlight border width in pixels. Defaults to the Screenshot MCP tab setting, initially 1.5."},
+          "padding": {"type": "integer", "minimum": 0, "maximum": 12, "description": "Pixels between highlighted text and the inner edge of its border. Defaults to the Screenshot MCP tab setting, initially 0."}
+        }
+      }
+    },
+    "redactions": {
+      "type": "array", "maxItems": 32, "items": {
+        "type": "object", "additionalProperties": false, "required": ["text"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "side": {"type": "string", "enum": ["request", "response", "both"], "default": "both"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "viewport": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "start_line": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "end_line": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "center_line": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "context": {"type": "integer", "minimum": 0, "maximum": 200}
+      },
+      "oneOf": [
+        {"required": ["start_line", "end_line"], "not": {"anyOf": [{"required": ["center_line"]}, {"required": ["context"]}]}},
+        {"required": ["center_line", "context"], "not": {"anyOf": [{"required": ["start_line"]}, {"required": ["end_line"]}]}}
+      ]
+    }
+  }
+}
